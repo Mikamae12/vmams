@@ -1,0 +1,17 @@
+<?php
+
+session_start();
+
+include '../auth/check_role.php';
+requireRole('admin');
+
+include '../config/database.php';
+$id = $_GET['id'];
+
+mysqli_query(
+$conn,
+"DELETE FROM users
+WHERE id=$id"
+);
+
+header("Location: users.php");
